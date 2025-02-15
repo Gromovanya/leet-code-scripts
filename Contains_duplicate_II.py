@@ -3,17 +3,13 @@ import time
 
 class Solution:
     def containsNearbyDuplicate(self, nums: list[int], k: int) -> bool:
-        duplicates = {}
-        for index_num in range(len(nums)):
-            if nums[index_num] not in duplicates.keys():
-                duplicates[nums[index_num]] = [index_num]
-            else:
-                duplicates[nums[index_num]].append(index_num)
-        for dup_value in duplicates.values():
-            if len(dup_value) > 1:
-                for num_index in range(len(dup_value) - 1):
-                    if abs(dup_value[num_index] - dup_value[num_index + 1]) <= k:
-                        return True
+        index_map = {}
+        for index_num, num in enumerate(nums):
+            if num in index_map.keys():
+                if index_num - index_map[num] <= k:
+                    return True
+            index_map[num] = index_num
+
         return False
 
 
